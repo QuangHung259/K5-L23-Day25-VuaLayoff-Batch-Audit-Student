@@ -11,6 +11,7 @@
 - Viết `src/batch_checks.py`: `batch_rule_base` (L-Z), `batch_rule_size` (L-SIZE), `batch_rule_xy` (L-XY), `batch_rule_yaw` (L-YAW), `batch_rule_ecode` (tỉ lệ mã E, chỉ ghi số); thêm quy tắc từng box `rule_reversed` (E1) và `rule_offset` (E7); thêm `--range-table` xuất bảng class × khoảng cách × lô.
 - Xuất `batch_report.json`, `flags.csv`, `script_note.md`; chạy `fix_lot.py` cho `lo1`, `lo4`, `lo6` và xuất `batch_report_sau_sua.json`.
 - Viết `tickets/TK-2.md` (lo4, L-SIZE) và nội dung slide 3.
+- QC 21 box (lo3 11 box trên task 45, lo4 10 box trên task 47), gộp vào `qc.csv`: 16 OK, 5 lỗi (E1 ×2 Car lệch hướng ở lo4, E2 ×2 Cyclist bay cao, E7 ×1). Cả 3 box script gắn cờ đều có lỗi thật; 2 box E1 script bỏ sót vì không có quy tắc yaw cho Car.
 
 ## Phiếu cá nhân
 
@@ -21,7 +22,7 @@
 | Lô của tôi ở vòng 2 (`lo1`, `lo2`) | `lo1`: L-XY. `lo2`: L-NONE. | lo1: Car (−0,26; +0,23), Cyclist (−0,16; +0,34), Pedestrian (−0,18; +0,28) m, cả 3 class lệch cùng chiều; lô khác ≤ 0,10 m. lo2: Truck lệch (−0,32; +0,07) m nhưng chỉ 8 box. | Sửa lo1 rồi đo lại; không sửa lo2. |
 | Lô của tôi ở vòng 3 (`lo6`) | Phép sửa `--dz -0.45` giữ được. | Khoảng cách đáy box Car tới mặt đất từ 0,518 xuống 0,068 m, Cyclist từ 0,555 xuống 0,105 m; các lô sạch 0,05–0,14 m. Ngọc xóa thêm 7 box Car nằm < 1,5 m quanh cảm biến (box vẽ lên chính xe thu dữ liệu). | Mở ≥ 2 box khác để xác minh đáy box chạm mặt đường. |
 | Một cảnh báo của script mà tôi cho là nhầm | L-Z ở `lo5` khi dùng ngưỡng ban đầu (`MIN_N = 10`). | Pedestrian lo5 (n = 10) có trung vị khoảng cách tới mặt đất 0,49 m, nhưng từng box lệch từ −0,45 đến +1,06 m (`s02f33:p18` +1,06, `s01f18:p12` −0,45). Lệch không cùng chiều nên là lỗi lẻ: người đứng trên vỉa hè, còn vòng quanh box lại lấy mặt đường thấp hơn. | Thêm điều kiện ≥ 12 box và ≥ 60% box lệch cùng chiều. Ghi trong `script_note.md` và `audit_plan.md`. |
-| Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | `lo6 s05f41:p23` (Car) phải xóa. | Box có kích thước hợp lệ và 636 điểm bên trong. Script chỉ gắn cờ E2, giống mọi box khác của lô bị nâng cao, nên sửa dz xong là hết cờ; script không có quy tắc nào bắt loại box này. Nhưng tâm box chỉ cách cảm biến 0,3 m: đây là chính xe thu dữ liệu, không phải vật cần gán. Mỗi lô có 5–7 box như vậy. | Đã xóa ở lo5 và lo6. Ở lo1–lo4 chưa xóa, vì xóa thì mẫu QC đã rút không còn khớp. Ghi thành lỗi model trong báo cáo lỗi model. |
+| Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | `lo6 s05f41:p23` (Car) phải xóa. | Box có kích thước hợp lệ và 636 điểm bên trong. Script chỉ gắn cờ E2, giống mọi box khác của lô bị nâng cao, nên sửa dz xong là hết cờ; script không có quy tắc nào bắt loại box này. Nhưng tâm box chỉ cách cảm biến 0,3 m: đây là chính xe thu dữ liệu, không phải vật cần gán. Mỗi lô có 1–7 box như vậy (lo2 1, lo6 7). | Đã xóa ở lo5 và lo6. Ở lo1–lo4 chưa xóa, vì xóa thì mẫu QC đã rút không còn khớp. Ghi thành lỗi model trong báo cáo lỗi model. |
 
 **Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu:**
 
