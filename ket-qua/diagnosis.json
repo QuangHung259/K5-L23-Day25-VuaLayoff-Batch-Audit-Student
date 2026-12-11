@@ -1,0 +1,82 @@
+{
+  "group": "VuaLayoff",
+  "lots": {
+    "lo1": {
+      "flag": true,
+      "type": "L-XY",
+      "scope": "Car, Cyclist, Pedestrian",
+      "fix": {
+        "dx": -0.35,
+        "dy": 0.4
+      },
+      "evidence": "batch_rule_xy truoc sua: Car (-0.261, +0.232) m (n=120), Cyclist (-0.160, +0.338) m (n=69), Pedestrian (-0.176, +0.282) m (n=9) lech cung chieu > 0.20 m. Sau sua --dx -0.35 --dy 0.4 trong lo1_fixed.json: do lech con lai Car (-0.004, -0.056), Cyclist (-0.016, +0.027), Pedestrian (+0.004, +0.038) m (<= 0.06 m), het co trong batch_report_sau_sua.json.",
+      "verdict": "Release",
+      "root_cause": "cảm biến",
+      "opened": 6,
+      "final_file": "lo1_fixed.json"
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Khong co quy tac nao vuot nguong trong batch_report.json: Car (n=61) median_gap_ground 0.079 m, median_lwh (4.386, 1.827, 1.559), shift_xy (-0.070, +0.031) m; Cyclist (n=30) median_gap_ground 0.116 m, shift_xy (-0.039, +0.013) m; reversed_parallel 0/3. Truck shift_xy (-0.322, +0.066) nhung n=7 < MIN_N=12.",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 6,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": true,
+      "type": "L-YAW",
+      "scope": "Cyclist",
+      "fix": {},
+      "evidence": "batch_rule_yaw ghi nhan 7/10 cap Cyclist-Car song song trong 8 m bi nguoc chieu (>135 deg, 70% >= nguong 60%). Tuy nhien mau cap nho (10 cap) va LiDAR khong phan biet ro dau-duoi; chua sua vao lo3_fixed.json, giu Hold de xac nhan them tren anh camera (vd. s01f33:p6, s03f14:p17, s03f45:p3).",
+      "verdict": "Hold",
+      "root_cause": "model",
+      "opened": 5,
+      "final_file": ""
+    },
+    "lo4": {
+      "flag": true,
+      "type": "L-SIZE",
+      "scope": "Car",
+      "fix": {
+        "class": "Car",
+        "scale_l": 1.16,
+        "scale_w": 1.16,
+        "scale_h": 1.16,
+        "keep_base": true
+      },
+      "evidence": "batch_rule_size truoc sua: Car (n=135) median_lwh (3.540, 1.486, 1.274) m, ca 3 chieu duoi can duoi Bang 4.3, inside_table_4_3=0%; Cyclist binh thuong (1.901, 0.684, 1.769, 97%). Sau sua --class Car --scale 1.16 --keep-base trong lo4_fixed.json: Car dat (4.106, 1.724, 1.478) m, 53% trong Bang 4.3, median_gap_ground 0.092 m, het co.",
+      "verdict": "Release",
+      "root_cause": "model",
+      "opened": 6,
+      "final_file": "lo4_fixed.json"
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "Khong co quy tac nao vuot nguong tren cac class du mau (n>=12): Car (n=123) median_gap_ground 0.143 m, inside_table_4_3 69%, shift_xy (-0.060, -0.036) m; Cyclist (n=49) median_gap_ground 0.026 m, shift_xy (+0.012, +0.084) m; reversed_parallel 3/13 (23%). Pedestrian (n=10 < 12) lech Z khong cung chieu (-0.45 den +1.06 m) la loi le/via he.",
+      "verdict": "Release",
+      "root_cause": "",
+      "opened": 5,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": true,
+      "type": "L-Z",
+      "scope": "Car, Cyclist",
+      "fix": {
+        "dz": -0.45
+      },
+      "evidence": "batch_rule_base truoc sua: Car (n=128) median_gap_ground +0.518 m (74% > 0.35 m), Cyclist (n=59) +0.555 m (68% > 0.35 m). Sau sua --dz -0.45 trong lo6_fixed.json: Car con +0.068 m (15%), Cyclist con +0.105 m (39%), het co trong batch_report_sau_sua.json.",
+      "verdict": "Release",
+      "root_cause": "cảm biến",
+      "opened": 6,
+      "final_file": "lo6_fixed.json"
+    }
+  }
+}
