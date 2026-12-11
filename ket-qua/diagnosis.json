@@ -1,0 +1,71 @@
+{
+  "group": "VuaLayoff",
+  "lots": {
+    "lo1": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "",
+      "verdict": "",
+      "root_cause": "",
+      "opened": 0,
+      "final_file": ""
+    },
+    "lo2": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "",
+      "verdict": "",
+      "root_cause": "",
+      "opened": 0,
+      "final_file": ""
+    },
+    "lo3": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "",
+      "verdict": "",
+      "root_cause": "",
+      "opened": 0,
+      "final_file": ""
+    },
+    "lo4": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "",
+      "verdict": "",
+      "root_cause": "",
+      "opened": 0,
+      "final_file": ""
+    },
+    "lo5": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "",
+      "verdict": "",
+      "root_cause": "",
+      "opened": 0,
+      "final_file": ""
+    },
+    "lo6": {
+      "flag": false,
+      "type": "L-NONE",
+      "scope": "",
+      "fix": {},
+      "evidence": "",
+      "verdict": "",
+      "root_cause": "",
+      "opened": 0,
+      "final_file": ""
+    }
+  }
+}
