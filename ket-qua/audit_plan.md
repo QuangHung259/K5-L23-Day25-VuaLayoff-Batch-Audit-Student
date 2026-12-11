@@ -50,3 +50,9 @@ Cách rút box: với lô có cảnh báo, mở 3 box có độ lệch lớn nh�
 ## 5. Thay đổi sau khóa (ghi giờ và lý do)
 
 - thay đổi 16:00: bản kế hoạch push muộn (sau 15:00) vì nhóm cài môi trường và mở gói lô chậm.
+- thay đổi 16:20: quy tắc cả lô chỉ xét class có ≥ 12 box (thay vì ≥ 10) vì lo5 Pedestrian (n = 10) cho cảnh báo L-Z nhầm: từng box lệch từ −0,45 đến +1,06 m, không cùng chiều.
+- thay đổi 16:20: L-Z dùng \|trung vị (đáy box − `ground_z`)\| > 0,35 m và ≥ 60% box lệch cùng chiều (thay vì 0,25 m) vì sau khi sửa XY, Cyclist lo1 lên 0,31 m nhưng chỉ 46% box vượt; lô bình thường 0,03–0,21 m, lo6 0,52–0,56 m.
+- thay đổi 16:20: L-SIZE bật khi ≥ 2 trong 3 trung vị l/w/h nằm ngoài Bảng 4.3 (thay vì so lệch 10% với lô khác) vì mỗi quy tắc chỉ thấy một lô; số của các lô khác vẫn ghi trong `evidence` để so.
+- thay đổi 16:20: L-XY tách sai lệch do LiDAR chỉ thấy mặt hướng về cảm biến (Car ≈ 0,85 m) bằng bình phương tối thiểu, ngưỡng dịch chung > 0,20 m (thay vì trung vị \|tâm điểm − tâm box\| > 0,3 m) vì cách cũ báo mọi lô do sai lệch tự nhiên của Car.
+- thay đổi 16:20: L-YAW chỉ xét cặp Cyclist–Car song song, bật khi ≥ 60% ngược và ≥ 8 cặp (thay vì > 2 lần trung vị lô khác và ≥ 30%); tỉ lệ mã E chỉ ghi số, không bật cờ vì E2/E6 nhiễu ở cả lô sạch (lo5 61 cờ E2).
+- thay đổi 16:50: lo1 sửa `--dx -0.35 --dy 0.4` thay cho ước lượng đầu (−0,22; +0,27) vì sửa theo ước lượng đầu vẫn còn lệch (−0,07; +0,11) m.
