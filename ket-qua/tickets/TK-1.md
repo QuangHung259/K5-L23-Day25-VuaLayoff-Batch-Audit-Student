@@ -1,0 +1,21 @@
+# TK-1 · lo1: mọi box lệch khỏi vật khoảng 0,5 m trên mặt bằng
+
+- **Mã:** TK-1
+- **Batch:** lo1
+- **Mức:** nang (nặng)
+- **Trạng thái:** mở
+- **Kiểu:** L-XY
+- **Hiện tượng:** Tâm box ở lo1 lệch khỏi tâm đám điểm LiDAR của vật theo cùng một hướng ở cả 3 class: Car (−0,26; +0,23) m (n = 120), Cyclist (−0,16; +0,34) m (n = 69), Pedestrian (−0,18; +0,28) m (n = 9). Ở 5 lô còn lại, độ lệch chung ≤ 0,10 m.
+- **Bằng chứng:**
+  - `batch_report.json` lo1, `batch_rule_xy`: `shift_xy_car`, `shift_xy_cyclist`, `shift_xy_pedestrian` như trên, ngưỡng 0,20 m. Độ lệch được tính sau khi đã trừ phần lệch tự nhiên do LiDAR chỉ thấy mặt hướng về cảm biến (`sensor_side_bias_car` = 0,87 m), nên phần còn lại là dịch chung của cả lô.
+  - Cả 3 class lệch cùng chiều, dù hướng xe trong lô rất khác nhau. Vậy lỗi nằm ở tọa độ của cả lô (hệ x, y của cảm biến), không phải ở hướng từng box.
+  - Với Car gần (< 20 m, ≥ 150 điểm), box chỉ chứa **63%** điểm LiDAR của xe. Ở lo2, lo3, lo5, lo6 tỉ lệ này là 95–98%.
+  - `flags.csv`: 63 box lo1 bị `rule_offset` gắn E7 (lô sạch 5–16): 57 Cyclist và 6 Pedestrian. Quy tắc E7 chỉ xét 2 class này, vì Car luôn có điểm dồn về một phía.
+  - Nhật ký mở box: <P3 điền dòng `audit_log.csv` của lo1 ở vòng 2>.
+- **Ví dụ:**
+  - `s01f29:p7` (Cyclist, cách cảm biến 17,8 m): box chứa 95 điểm, sau khi sửa chứa 187 điểm.
+  - `s01f29:p9` (Cyclist, 15,5 m): 100 → 189 điểm.
+  - `s01f29:p8` (Cyclist, 33,4 m): 15 → 43 điểm.
+- **Tác động:** Cả 220 box của lo1 (trong bán kính 50 m có 141 Car, 69 Cyclist, 9 Pedestrian). Theo luật chấm, box có tâm lệch > 0,3 m là phải sửa, mà lỗi ở đây khoảng 0,5 m, nên gần như mọi box đều phải sửa. Nếu Release bản gốc, box sẽ cắt mất một nửa vật nhỏ như Cyclist và Pedestrian, và model huấn luyện trên lô này sẽ học vị trí sai.
+- **Đề nghị:** Kiểm tra phép biến đổi tọa độ (ngoại hiệu chuẩn LiDAR–xe, hoặc bước đổi trục khi xuất pre-label) của lô này, vì mọi class dịch cùng một vector. Trước khi giao lô, nên thêm một bước kiểm tra tự động: độ lệch chung giữa tâm box và tâm điểm LiDAR, sau khi trừ phần lệch về phía cảm biến, phải ≤ 0,2 m.
+- **Đã làm:** `lo1_fixed.json` = `fix_lot.py --dx -0.35 --dy 0.4`, sửa 220 box. Ước lượng ban đầu là (−0,22; +0,27), nhưng sửa theo số này vẫn còn lệch (−0,07; +0,11) m: cách đo cho kết quả nhỏ hơn thật khi box lệch xa. Sau khi thử lại, tham số (−0,35; +0,4) cho độ lệch còn lại ≤ 0,06 m ở cả 3 class (Car (0,00; −0,06), Cyclist (−0,02; +0,03), Pedestrian (0,00; +0,04) m). Box Car gần chứa 94% điểm, và `batch_report_sau_sua.json` không còn cờ ở lo1. Còn lại: 5 box Car vẽ lên chính xe thu dữ liệu (tâm cách cảm biến < 1,5 m) chưa xóa, vì xóa thì mẫu QC đã rút không còn khớp. Phần này ghi trong `model_defect_report.md`.
