@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chia việc Day 25 · Nhóm VuaLayoff</title>
+<style>
+  :root {
+    --bg: #f5f7fb; --card: #fff; --ink: #1a2433; --muted: #5b6b82; --line: #e1e6ef;
+    --navy: #1a3355; --blue: #2e548a; --orange: #b54708; --green: #2f8f5b; --red: #b42318;
+    --long: #2e548a; --hung: #7a3fb8; --binh: #2f8f5b; --ngoc: #c2410c;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.55 "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--ink); }
+  header { background: linear-gradient(120deg, var(--navy), var(--blue)); color: #fff; padding: 28px 32px 22px; }
+  header h1 { margin: 0 0 4px; font-size: 26px; }
+  header p { margin: 0; opacity: .85; }
+  .clock { float: right; text-align: right; font-variant-numeric: tabular-nums; }
+  .clock b { font-size: 30px; display: block; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 20px 60px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; margin-bottom: 20px; }
+  h2 { margin: 0 0 14px; font-size: 19px; color: var(--navy); }
+  h3 { margin: 16px 0 8px; font-size: 16px; }
+  .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .member { border-radius: 10px; padding: 14px 16px; border: 1px solid var(--line); border-top: 5px solid var(--c); }
+  .member .name { font-size: 20px; font-weight: 700; color: var(--c); }
+  .member .role { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .member ul { margin: 8px 0 0; padding-left: 18px; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; background: var(--c, var(--blue)); vertical-align: middle; }
+  .lead { background: #fff4e5; color: var(--orange); border: 1px solid #f7c58c; }
+  .c-long { --c: var(--long); } .c-hung { --c: var(--hung); } .c-binh { --c: var(--binh); } .c-ngoc { --c: var(--ngoc); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #eef2f8; color: var(--navy); }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.now td { background: #fff8e1; }
+  tr.now td:first-child { box-shadow: inset 4px 0 0 var(--orange); }
+  tr.past td { color: #8a97a9; }
+  .seed { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; background: #0f1d33; color: #fff; border-radius: 12px; padding: 18px 22px; }
+  .seed .val { font: 700 30px/1 Consolas, monospace; color: #ffd28a; }
+  code, pre { font-family: Consolas, "Cascadia Mono", monospace; font-size: 13px; }
+  code { background: #eef2f8; padding: 1px 5px; border-radius: 4px; }
+  .seed code { background: #1f3354; color: #fff; }
+  pre { background: #0f1d33; color: #e6edf7; padding: 12px 14px; border-radius: 8px; overflow-x: auto; margin: 8px 0; }
+  .alert { border-left: 4px solid var(--orange); background: #fff7ed; padding: 10px 14px; border-radius: 6px; margin: 10px 0; }
+  .alert.red { border-color: var(--red); background: #fef3f2; }
+  .check { list-style: none; padding: 0; margin: 0; columns: 2 320px; }
+  .check li { break-inside: avoid; padding: 4px 0; }
+  .check input { margin-right: 8px; transform: scale(1.15); }
+  .check li.done label { text-decoration: line-through; color: #8a97a9; }
+  .muted { color: var(--muted); font-size: 13px; }
+  .who { font-weight: 700; color: var(--c); }
+  @media print { header { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .clock { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="clock"><span id="clockLabel">Bây giờ</span><b id="clock">--:--</b><span id="phaseNow"></span></div>
+  <h1>Chia việc Day 25 · Tìm lỗi cả lô trong pre-label</h1>
+  <p>Nhóm <b>VuaLayoff</b> · 4 người · trưởng nhóm <b>Long</b> · 6 lô · ngân sách 40 lượt soi</p>
+</header>
+
+<main>
+
+<!-- ============ SEED ============ -->
+<section class="seed">
+  <div>
+    <div class="muted" style="color:#9fb3d1">Seed rút mẫu QC (= mã nhóm)</div>
+    <div class="val">VuaLayoff</div>
+  </div>
+  <div style="flex:1; min-width:280px">
+    Ghi đúng dòng này vào <code>ket-qua/decision.md</code>: <code>random.seed("VuaLayoff")</code><br>
+    Rút mẫu: <code>python scripts/qc_sample.py draw data --group VuaLayoff --fixed ket-qua --out ket-qua/qc.csv</code><br>
+    <span style="color:#ffd28a">Phải trùng với <code>"group"</code> trong <code>diagnosis.json</code> và "Mã nhóm" trong <code>TEAM.md</code>. Nếu Coach cấp mã khác (vd. N03) thì thay ở cả 4 chỗ.</span>
+  </div>
+</section>
+
+<!-- ============ MEMBERS ============ -->
+<section>
+  <h2>Thành viên và vai</h2>
+  <div class="grid4">
+    <div class="member c-long">
+      <div class="role">P1 · Trưởng nhóm <span class="badge lead">LEAD</span></div>
+      <div class="name">Long</div>
+      <b>Phụ trách hướng dẫn</b>: kế hoạch, mã lỗi, luật quyết định, nguyên nhân gốc.
+      <ul>
+        <li>Viết và push <code>audit_plan.md</code></li>
+        <li>Chốt quyết định Release/Hold/Rework, viết <code>diagnosis.json</code></li>
+        <li>Nhắc giờ, hô đổi vòng, gắn tag <code>lock-d25</code> và <code>submit-d25</code></li>
+        <li>Trình bày chính ở phần phản biện</li>
+      </ul>
+    </div>
+    <div class="member c-hung">
+      <div class="role">P2 · Script · máy chung</div>
+      <div class="name">Hưng</div>
+      <b>Phụ trách script</b>: <code>batch_checks.py</code>, <code>fix_lot.py</code>.
+      <ul>
+        <li>Giữ <b>máy chung</b> (đủ 6 lô trong <code>data/</code> và <code>.venv</code>)</li>
+        <li>Viết các hàm <code>batch_rule_*</code>, ghi <code>script_note.md</code></li>
+        <li>Chạy sửa cả lô và báo cáo sau sửa</li>
+        <li>Nhận các tệp <code>_fixed.json</code> từ các máy</li>
+      </ul>
+    </div>
+    <div class="member c-binh">
+      <div class="role">P3 · Nhật ký</div>
+      <div class="name">Bình</div>
+      <b>Phụ trách nhật ký</b>: nhật ký mở box và sửa, ngân sách, báo cáo lỗi model, phiếu lỗi.
+      <ul>
+        <li>Giữ <code>audit_log.csv</code> và <code>fix_log.csv</code></li>
+        <li>Đếm ngân sách, không để vượt <b>40</b> lượt</li>
+        <li>Viết <code>model_defect_report.md</code>, gom các phiếu <code>TK-*.md</code></li>
+      </ul>
+    </div>
+    <div class="member c-ngoc">
+      <div class="role">P4 · QC</div>
+      <div class="name">Ngọc</div>
+      <b>Phụ trách QC</b>: QC ≥ 60 box, <code>qc.csv</code>, <code>decision.md</code>.
+      <ul>
+        <li>Rút mẫu QC với seed <code>VuaLayoff</code>, chia danh sách theo máy</li>
+        <li>Tổng hợp QC và viết <code>decision.md</code></li>
+        <li>Điền <code>TEAM.md</code> (MSSV), soát tên tệp nộp</li>
+      </ul>
+    </div>
+  </div>
+  <p class="muted">Không có thành viên thứ 5, nên Long nhận phần nhắc giờ, đổi vòng, soát tên tệp và slide. Trong mọi nhật ký chỉ ghi <b>mã vai P1–P4</b>, không ghi tên thật.</p>
+</section>
+
+<!-- ============ MACHINES ============ -->
+<section>
+  <h2>Máy nào giữ task CVAT nào</h2>
+  <table>
+    <tr><th>Máy</th><th>Task CVAT gốc</th><th>Ghi chú</th></tr>
+    <tr><td class="c-long"><span class="who">Long (P1)</span></td><td><code>D25-VuaLayoff-lo1</code>, <code>D25-VuaLayoff-lo2</code></td><td><code>python scripts/prelabel.py create --group VuaLayoff --lot 1 --lot 2 --host http://localhost:8080 --user …</code></td></tr>
+    <tr><td class="c-hung"><span class="who">Hưng (P2)</span></td><td><code>D25-VuaLayoff-lo3</code>, <code>D25-VuaLayoff-lo4</code></td><td>Là <b>máy chung</b>: giữ đủ 6 lô để chạy script, QC và nhận <code>_fixed.json</code>. <code>--lot 3 --lot 4</code></td></tr>
+    <tr><td class="c-binh"><span class="who">Bình (P3)</span></td><td><code>D25-VuaLayoff-lo5</code></td><td><code>--lot 5</code></td></tr>
+    <tr><td class="c-ngoc"><span class="who">Ngọc (P4)</span></td><td><code>D25-VuaLayoff-lo6</code></td><td><code>--lot 6</code></td></tr>
+  </table>
+  <p class="muted">Mỗi lô chỉ có <b>một</b> task gốc, nằm trên một máy. Đến vòng nào, ai giữ lô nào thì sang ngồi máy có task của lô đó, không tạo lại task.</p>
+</section>
+
+<!-- ============ ROTATION ============ -->
+<section>
+  <h2>T4 · Ba vòng đổi lô (15:50–16:45)</h2>
+  <table>
+    <tr><th>Vòng</th><th class="c-long"><span class="who">Long · P1</span></th><th class="c-hung"><span class="who">Hưng · P2</span></th><th class="c-binh"><span class="who">Bình · P3</span></th><th class="c-ngoc"><span class="who">Ngọc · P4</span></th></tr>
+    <tr data-start="15:50" data-end="16:05"><td><b>1 · Đọc báo cáo script</b><br><span class="muted">15:50–16:05 · không mở box</span></td><td>lo1, lo2</td><td>lo3, lo4</td><td>lo5</td><td>lo6</td></tr>
+    <tr data-start="16:05" data-end="16:30"><td><b>2 · Mở box và sửa</b><br><span class="muted">16:05–16:30</span></td><td>lo6 <span class="muted">(máy Ngọc)</span></td><td>lo1, lo2 <span class="muted">(máy Long)</span></td><td>lo3, lo4 <span class="muted">(máy Hưng)</span></td><td>lo5 <span class="muted">(máy Bình)</span></td></tr>
+    <tr data-start="16:30" data-end="16:45"><td><b>3 · Xác minh sau sửa</b><br><span class="muted">16:30–16:45</span></td><td>lo5 <span class="muted">(máy Bình)</span></td><td>lo6 <span class="muted">(máy Ngọc)</span></td><td>lo1, lo2 <span class="muted">(máy Long)</span></td><td>lo3, lo4 <span class="muted">(máy Hưng)</span></td></tr>
+  </table>
+  <ul>
+    <li>Mở box phải có lý do. Mỗi lần mở ghi một dòng <code>opened=Y</code> vào <code>audit_log.csv</code>, cột <code>reviewer</code> ghi mã vai.</li>
+    <li>Nghi lỗi cả lô thì mở thêm <b>tối đa 3 box</b> để xác nhận. Sau khi sửa, mở lại <b>ít nhất 2 box khác</b> để xác minh.</li>
+    <li>Sửa xong, gửi <code>lo&lt;n&gt;_fixed.json</code> sang máy chung (Hưng). Mỗi phép sửa ghi một dòng <code>fix_log.csv</code>.</li>
+  </ul>
+</section>
+
+<!-- ============ BUDGET ============ -->
+<section>
+  <h2>Ngân sách 40 lượt soi (đề xuất)</h2>
+  <table>
+    <tr><th>Lô</th><th class="num">T1 đã mở</th><th class="num">Vòng 2 · mở và xác nhận</th><th class="num">Vòng 3 · xác minh</th><th class="num">Tổng</th><th>Ai mở (V2 / V3)</th></tr>
+    <tr><td>lo1</td><td class="num">0</td><td class="num">4</td><td class="num">2</td><td class="num">6</td><td>Hưng / Bình</td></tr>
+    <tr><td>lo2</td><td class="num">0</td><td class="num">4</td><td class="num">2</td><td class="num">6</td><td>Hưng / Bình</td></tr>
+    <tr><td>lo3</td><td class="num">0</td><td class="num">3</td><td class="num">2</td><td class="num">5</td><td>Bình / Ngọc</td></tr>
+    <tr><td>lo4</td><td class="num">0</td><td class="num">4</td><td class="num">2</td><td class="num">6</td><td>Bình / Ngọc</td></tr>
+    <tr><td>lo5</td><td class="num">0</td><td class="num">3</td><td class="num">2</td><td class="num">5</td><td>Ngọc / Long</td></tr>
+    <tr><td>lo6</td><td class="num">0</td><td class="num">4</td><td class="num">2</td><td class="num">6</td><td>Long / Hưng</td></tr>
+    <tr><th>Dự phòng</th><td></td><td></td><td></td><td class="num">6</td><td>Bình (P3) duyệt mới được dùng</td></tr>
+    <tr><th>Cộng</th><th class="num">0</th><th class="num">22</th><th class="num">12</th><th class="num">40</th><th></th></tr>
+  </table>
+  <p class="muted">Nếu T1 có mở box của 6 lô hôm nay thì trừ vào cột T1. Bảng này phải khớp với mục 3 của <code>audit_plan.md</code>. Kiểm số đã dùng: <code>python scripts/audit_report.py ket-qua/audit_log.csv</code>. QC ở T6 không tính vào 40 lượt.</p>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section>
+  <h2>Lịch từng người theo chặng</h2>
+  <div class="alert red"><b>Trễ hạn:</b> <code>audit_plan.md</code> phải push trước 15:00 (Coach lấy giờ push trên GitHub). Long push <b>ngay</b>, các việc khác làm song song.</div>
+  <table id="timeline">
+    <tr><th style="width:130px">Chặng</th><th class="c-long"><span class="who">Long · P1</span></th><th class="c-hung"><span class="who">Hưng · P2</span></th><th class="c-binh"><span class="who">Bình · P3</span></th><th class="c-ngoc"><span class="who">Ngọc · P4</span></th></tr>
+    <tr data-start="14:00" data-end="15:00">
+      <td><b>T1–T2</b><br><span class="muted">14:00–15:00 · đang trễ</span></td>
+      <td>Viết <code>ket-qua/audit_plan.md</code>: ≥ 3 giả thuyết bác bỏ được bằng số, ngưỡng, ngân sách. Chạy <code>python -m labkit --checkpoint plan</code>, rồi commit và <b>push</b>. Tạo task lo1, lo2.</td>
+      <td>Dựng máy chung: <code>data/</code> đủ 6 lô, <code>.venv</code>, chạy <code>check_setup.py --data data --counts</code>. Tạo task lo3, lo4. Gửi số box theo class cho Long.</td>
+      <td>Tạo task lo5. Chép mẫu <code>audit_log.csv</code>, <code>fix_log.csv</code> vào <code>ket-qua/</code>, tạo thư mục <code>ket-qua/tickets/</code>. Điền <code>prelabel_report.md</code> (T1) nếu có số.</td>
+      <td>Tạo task lo6. Điền <code>TEAM.md</code>: mã nhóm <code>VuaLayoff</code>, MSSV, mã vai, ai giữ lô nào. Chép mẫu <code>qc.csv</code>, <code>decision.md</code>, <code>diagnosis.json</code>.</td>
+    </tr>
+    <tr data-start="15:00" data-end="15:50">
+      <td><b>T3 · Script</b><br><span class="muted">15:00–15:50</span></td>
+      <td>Duyệt ngưỡng của từng quy tắc so với kế hoạch. Cùng Hưng viết <code>script_note.md</code>: quy tắc nào báo nhầm, vì sao.</td>
+      <td>Viết <code>batch_rule_*</code>: kích thước so với Bảng 4.3, đáy box so với <code>ground_z</code>, tâm box so với tâm điểm LiDAR, Cyclist quay ngược, tỉ lệ mã E. Chạy ra <code>batch_report.json</code> và <code>flags.csv</code>. Chạy <code>--checkpoint script</code>.</td>
+      <td>Đọc <code>flags.csv</code>, lập danh sách box ưu tiên mở cho từng lô (có lý do), đưa vào nhật ký nháp trong <code>local/</code>.</td>
+      <td>Đối chiếu từng chỉ số giữa các lô. Đánh dấu cảnh báo dựa trên class có quá ít box (vd. Pedestrian n &lt; 10), vì những cảnh báo này dễ báo nhầm.</td>
+    </tr>
+    <tr data-start="15:50" data-end="16:45">
+      <td><b>T4 · Mở box, sửa</b><br><span class="muted">15:50–16:45</span></td>
+      <td>Theo bảng 3 vòng. Hô đổi vòng lúc 16:05 và 16:30. Kiểm mỗi kết luận có số.</td>
+      <td>Theo bảng 3 vòng. Chạy <code>fix_lot.py</code> cho các lô cần sửa. Cuối chặng chạy <code>batch_checks.py --fixed ket-qua</code> ra <code>batch_report_sau_sua.json</code>.</td>
+      <td>Theo bảng 3 vòng. Gom các dòng nhật ký từ mọi máy, đếm ngân sách sau mỗi vòng. Cuối chặng chạy <code>audit_report.py</code> và <code>--checkpoint audit</code>.</td>
+      <td>Theo bảng 3 vòng. Chuẩn bị rút mẫu QC ngay khi các tệp <code>_fixed.json</code> đã chốt.</td>
+    </tr>
+    <tr data-start="16:45" data-end="17:10">
+      <td><b>T5 · Báo cáo model</b><br><span class="muted">16:45–17:10</span></td>
+      <td>Nguyên nhân gốc từng lỗi, so với điểm yếu của nhóm ở Day 24. Viết phiếu <code>TK-3.md</code>.</td>
+      <td>Xuất bảng class × khoảng cách × lô từ script. Viết phiếu <code>TK-2.md</code>.</td>
+      <td>Viết chính <code>model_defect_report.md</code> và phiếu <code>TK-1.md</code>. Mỗi phiếu một vấn đề, có số và ví dụ frame/box.</td>
+      <td>Rút mẫu QC: <code>qc_sample.py draw … --group VuaLayoff</code>. Chia danh sách theo máy giữ task.</td>
+    </tr>
+    <tr data-start="17:10" data-end="17:25">
+      <td><b>T6 · QC, khóa bài</b><br><span class="muted">17:10–17:25</span></td>
+      <td>QC khoảng 15 box trên máy mình. Viết <code>diagnosis.json</code> đủ 6 lô (Hold/Rework phải có <code>root_cause</code>). Lúc <b>17:25</b> gắn tag <code>lock-d25</code> và push.</td>
+      <td>QC khoảng 15 box trên máy mình. Chạy <code>--checkpoint lock</code> trước khi gắn tag.</td>
+      <td>QC khoảng 15 box trên máy mình. Chốt <code>audit_log.csv</code>: tổng lượt mở ≤ 40.</td>
+      <td>QC khoảng 15 box, gom <code>qc.csv</code> (≥ 60 box, mỗi lô ≥ 8). Chạy <code>qc_sample.py summary</code>, viết <code>decision.md</code> có <code>random.seed("VuaLayoff")</code>.</td>
+    </tr>
+    <tr data-start="17:25" data-end="18:00">
+      <td><b>T7–T8 · Phản biện</b><br><span class="muted">17:25–18:00</span></td>
+      <td>Trình bày 3 phút. Làm slide 1 (lô hỏng và số liệu) và slide 5 (bài học). Gắn tag <code>submit-d25</code>.</td>
+      <td>Slide 3: script cảnh báo đúng và nhầm chỗ nào. Trả lời câu hỏi về script.</td>
+      <td>Slide 2: ngân sách đã dùng. Chuẩn bị số từ <code>audit_log.csv</code> để trả lời.</td>
+      <td>Slide 4: quyết định, "điều tôi bỏ sót", số liệu QC. Ghép slide thành <code>present.pdf</code>.</td>
+    </tr>
+  </table>
+  <p class="muted">Cả 4 người: mỗi người viết báo cáo cá nhân <code>report/team/&lt;MSSV&gt;_&lt;tên&gt;.md</code> (kèm 3 câu exit ticket) và tự nộp URL fork lên LMS.</p>
+</section>
+
+<!-- ============ RULES ============ -->
+<section>
+  <h2>Luật quyết định (sau khi sửa)</h2>
+  <table>
+    <tr><th>Tình huống sau khi sửa</th><th>Chọn</th></tr>
+    <tr><td>Phép sửa làm lô tệ hơn</td><td>Hoàn tác, rồi xét lại</td></tr>
+    <tr><td>Cảnh báo chỉ dựa trên vài box, bằng chứng mơ hồ hoặc mẫu quá nhỏ</td><td><b>Hold</b> (cần <code>root_cause</code>)</td></tr>
+    <tr><td>Các lô khác của cùng model cũng lệch y như vậy</td><td>Ghi vào báo cáo lỗi model, lô vẫn <b>Release</b></td></tr>
+    <tr><td>Vẫn còn lỗi cả lô</td><td><b>Rework</b> (cần <code>root_cause</code>)</td></tr>
+    <tr><td>Còn lại, kể cả còn vài lỗi lẻ (ghi vào phiếu lỗi)</td><td><b>Release</b></td></tr>
+  </table>
+  <div class="alert">Kết luận sai rằng một lô bị lỗi cả lô thì <b>bị trừ điểm</b>. Không commit BIN/PCD, ảnh camera, ảnh BEV hay mật khẩu (kể cả mật khẩu gói lô).</div>
+</section>
+
+<!-- ============ CHECKLIST ============ -->
+<section>
+  <h2>Checklist tệp nộp <span class="muted">(tick được, tự lưu trên trình duyệt)</span></h2>
+  <ul class="check" id="checklist">
+    <li><label><input type="checkbox"> <code>TEAM.md</code> đủ MSSV, mã vai · Ngọc</label></li>
+    <li><label><input type="checkbox"> <code>ket-qua/audit_plan.md</code> đã push · Long</label></li>
+    <li><label><input type="checkbox"> <code>ket-qua/prelabel_report.md</code> · Bình</label></li>
+    <li><label><input type="checkbox"> <code>src/batch_checks.py</code> · Hưng</label></li>
+    <li><label><input type="checkbox"> <code>ket-qua/batch_report.json</code>, <code>flags.csv</code> · Hưng</label></li>
+    <li><label><input type="checkbox"> <code>ket-qua/script_note.md</code> · Hưng + Long</label></li>
+    <li><label><input type="checkbox"> <code>ket-qua/audit_log.csv</code> (≤ 40 lượt mở) · Bình</label></li>
+    <li><label><input type="checkbox"> <code>ket-qua/fix_log.csv</code> · Bình</label></li>
+    <li><label><input type="checkbox"> <code>ket-qua/lo&lt;n&gt;_fixed.json</code> · Hưng</label></li>
+    <li><label><input type="checkbox"> <code>ket-qua/batch_report_sau_sua.json</code> · Hưng</label></li>
+    <li><label><input type="checkbox"> <code>ket-qua/model_defect_report.md</code> · Bình</label></li>
+    <li><label><input type="checkbox"> <code>ket-qua/tickets/TK-1..3.md</code> · Bình, Hưng, Long</label></li>
+    <li><label><input type="checkbox"> <code>ket-qua/qc.csv</code> (≥ 60 box, mỗi lô ≥ 8) · Ngọc</label></li>
+    <li><label><input type="checkbox"> <code>ket-qua/decision.md</code> có <code>random.seed("VuaLayoff")</code> · Ngọc</label></li>
+    <li><label><input type="checkbox"> <code>ket-qua/diagnosis.json</code> đủ 6 lô · Long</label></li>
+    <li><label><input type="checkbox"> Tag <code>lock-d25</code> lúc 17:25 · Long</label></li>
+    <li><label><input type="checkbox"> <code>ket-qua/present.pdf</code> (5 slide) · cả nhóm</label></li>
+    <li><label><input type="checkbox"> <code>report/team/group_report.md</code> và báo cáo cá nhân · cả nhóm</label></li>
+    <li><label><input type="checkbox"> Tag <code>submit-d25</code>, mỗi người nộp URL lên LMS · Long + cả nhóm</label></li>
+  </ul>
+  <p class="muted">Kiểm từng mốc: <code>python -m labkit --checkpoint plan|script|audit|lock|submit</code>. Sau tag <code>lock-d25</code> chỉ được thêm <code>present.pdf</code>, <code>verdict_revised.json</code> và các báo cáo trong <code>report/team/</code>, nên tệp này (<code>docs/chia-viec.html</code>) phải commit trước 17:25 hoặc không commit.</p>
+</section>
+
+</main>
+
+<script>
+  const toMin = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+  function tick() {
+    const d = new Date();
+    const now = d.getHours() * 60 + d.getMinutes();
+    document.getElementById("clock").textContent = d.toTimeString().slice(0, 5);
+    let label = "";
+    document.querySelectorAll("tr[data-start]").forEach(tr => {
+      const s = toMin(tr.dataset.start), e = toMin(tr.dataset.end);
+      tr.classList.toggle("now", now >= s && now < e);
+      tr.classList.toggle("past", now >= e);
+      if (now >= s && now < e && tr.closest("#timeline")) label = tr.cells[0].querySelector("b").textContent;
+    });
+    document.getElementById("phaseNow").textContent = label ? "Đang: " + label : "";
+  }
+  tick(); setInterval(tick, 20000);
+
+  const KEY = "d25-vualayoff-checklist";
+  const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
+  document.querySelectorAll("#checklist input").forEach((box, i) => {
+    box.checked = !!saved[i];
+    box.closest("li").classList.toggle("done", box.checked);
+    box.addEventListener("change", () => {
+      box.closest("li").classList.toggle("done", box.checked);
+      localStorage.setItem(KEY, JSON.stringify([...document.querySelectorAll("#checklist input")].map(b => b.checked)));
+    });
+  });
+</script>
+</body>
+</html>

@@ -58,7 +58,10 @@ Trong 6 lô, script và các lượt mở box tìm thấy 3 lô có lỗi cả l
 
 ## 4. So với Day 24
 
-<P3 điền: hai điểm yếu của nhóm khi tự gán nhãn ở Day 24 (lấy từ báo cáo Day 24), so với lỗi của model ở đây. Gợi ý từ số liệu hôm nay: (1) nếu Day 24 nhóm hay đặt đáy box sai so với mặt đất thì đó là cùng kiểu E2 với lo6, nhưng của người thì rải rác còn của lô thì đều; (2) nếu Day 24 nhóm hay vẽ Car ngắn hoặc lật đầu Cyclist thì đó là cùng kiểu với L-SIZE và L-YAW ở đây.>
+Đối chiếu trực tiếp từ báo cáo Day 24 của chính 4 thành viên nhóm (`NhomMoiNgayMotTen`, bộ v1 `301` cuboid trên `L1`–`L4` và mẫu QC 5 `60` hộp):
+
+1. **Lỗi hình học (`E2` sai đáy, `E3` Car ngắn, `E1` ngược hướng Cyclist):** Ở Day 24 vòng 1, nhóm mắc `14` ca `E2` (đáy lệch `ground_z` từ `0,21–0,91 m`) và `5` ca `E3`; dù vòng 2 cổng `checks.py` (`R_DAY ≤ 0,20 m`) đưa `E2` về `0/60` trên QC 5, mẫu QC 5 vẫn sót **`6/60` hộp sai kích thước E3** (Car `3,45–3,73 m` dưới ngưỡng `3,80 m` ở `L2`/`L3`/`L4`, Pedestrian `0,94–1,00 m`) và **`2/60` ca `E1` nặng ở Cyclist** (`s01f59 #5729`, `s05f24 #5727`, đồng thuận qua cả 6 snapshot mà không sửa). Điểm khác biệt với Day 25 là ở Day 24 các lỗi này rải rác từng hộp do người gán/chưa soi đủ camera, còn ở Day 25 chúng xuất hiện thành **lỗi cả lô** từ model hoặc cảm biến (`lo6` 187 box Car+Cyclist lơ lửng `+0,52–0,56 m`, `lo4` 135/135 Car co cùng hệ số `~0,86`, `lo3` 7/10 cặp Cyclist–Car ngược hướng `L-YAW`, và Car ở cả `lo1/lo3/lo5/lo6` đều ngắn còn `3,99–4,12 m`).
+2. **Sót vật (`E5`), giữ hộp ma trên vật cứng (`E6`) và sai `occluded` (`E8`) khi dùng pre-label:** Ở Day 24, pre-label PointPillars có `487` hộp, nhóm xóa `209` (`43%`) nhưng chỉ thêm `23`; QC 5 vẫn sót **`7` ca thiếu vật E5** trên `3/8` frame quét (gồm `3` ca nặng ≤ 30 m: Pedestrian `13,0 m`, 2 Cyclist `14,0–14,9 m`), **`3/60` hộp ma E6** trên bụi cây/bãi xe đạp (`#5578`, `#5613`, `#5703`), và **`7/60` ca `E8` (`occluded=0`)** (`10/19` dòng audit vòng 2). Điểm yếu chung lặp lại sang Day 25 là các script chỉ đo hình học LiDAR đều bỏ sót hộp ma có nhiều điểm (ở Day 25 là `5–7` box Car vẽ lên chính xe thu dữ liệu `< 1,5 m` ở mọi lô) và không tự phân biệt được đầu–đuôi ở `lo3` nếu thiếu bước đối chiếu ảnh camera.
 
 ## 5. Chưa xem
 
