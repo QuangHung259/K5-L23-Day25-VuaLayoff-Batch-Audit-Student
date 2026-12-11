@@ -7,14 +7,14 @@ Mỗi người có một mã vai `P1` … `P5`; dùng đúng mã này trong mọ
 
 ## Thành viên
 
-Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu cột này với tên tệp báo cáo cá nhân.
+Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu cột này với tên tệp báo cáo cá nhân (dùng phần số của mã học viên `2A...` để khớp định dạng số của `labkit`).
 
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
-| 2A202603297 | Nguyễn Công Bảo Long | P1 | Trưởng nhóm, phụ trách hướng dẫn: kế hoạch, luật quyết định, nguyên nhân gốc, `diagnosis.json`; nhắc giờ, đổi vòng, tag; máy giữ task lo1, lo2 |
-| 2A202603259 | Phạm Võ Quang Hưng | P2 | Phụ trách script: `batch_checks.py`, `fix_lot.py`, `script_note.md`; máy chung (đủ 6 lô); máy giữ task lo3, lo4 |
-| 2A202603260 | Bùi Quốc Bình | P3 | Phụ trách nhật ký: `audit_log.csv`, `fix_log.csv`, ngân sách 40 lượt, `model_defect_report.md`, phiếu lỗi; máy giữ task lo5 |
-| 2A202603236 | Nguyễn Thị Ngọc | P4 | Phụ trách QC: rút mẫu seed `VuaLayoff`, `qc.csv`, `decision.md`; máy giữ task lo6 |
+| 202603297 | Nguyễn Công Bảo Long (2A202603297) | P1 | Trưởng nhóm, phụ trách hướng dẫn: kế hoạch, luật quyết định, nguyên nhân gốc, `diagnosis.json`; nhắc giờ, đổi vòng, tag; máy giữ task lo1, lo2 |
+| 202603259 | Phạm Võ Quang Hưng (2A202603259) | P2 | Phụ trách script: `batch_checks.py`, `fix_lot.py`, `script_note.md`; máy chung (đủ 6 lô); máy giữ task lo3, lo4 |
+| 202603260 | Bùi Quốc Bình (2A202603260) | P3 | Phụ trách nhật ký: `audit_log.csv`, `fix_log.csv`, ngân sách 40 lượt, `model_defect_report.md`, phiếu lỗi; máy giữ task lo5 |
+| 202603236 | Nguyễn Thị Ngọc (2A202603236) | P4 | Phụ trách QC: rút mẫu seed `VuaLayoff`, `qc.csv`, `decision.md`; máy giữ task lo6 |
 
 ## Chia vòng
 
