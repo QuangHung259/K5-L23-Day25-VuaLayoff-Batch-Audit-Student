@@ -1,0 +1,21 @@
+# TK-2 · lo4: mọi box Car nhỏ hơn xe thật khoảng 14%
+
+- **Mã:** TK-2
+- **Batch:** lo4
+- **Mức:** nang (nặng)
+- **Trạng thái:** mở
+- **Kiểu:** L-SIZE
+- **Hiện tượng:** Trung vị Car ở lo4 là 3,54 × 1,49 × 1,27 m (n = 135). Ở 4 lô còn lại của cùng model (lo1, lo3, lo5, lo6) trung vị là 4,03 × 1,73 × 1,50 m. Như vậy lo4 bằng 0,88 / 0,86 / 0,85 lần, và cả 3 chiều đều nhỏ hơn cận dưới Bảng 4.3 (3,8 / 1,7 / 1,4 m).
+- **Bằng chứng:**
+  - `batch_report.json` lo4, `batch_rule_size`: `median_lwh_car` = [3.54, 1.486, 1.274], `inside_table_4_3_car` = 0.0 (0/135 box nằm trong Bảng 4.3). Các lô khác 0,51–0,69.
+  - Cyclist cùng lô vẫn bình thường (1,90 × 0,68 × 1,77 m, 97% trong bảng), nên lỗi chỉ ở class Car.
+  - Đáy box Car vẫn sát mặt đất (cách mặt đất 0,091 m, các lô khác 0,05–0,14 m). Vậy box bị co mà đáy giữ nguyên, không phải co quanh tâm.
+  - Với Car gần (< 20 m, ≥ 150 điểm), tỉ lệ điểm LiDAR của xe nằm trong box chỉ còn **41%** (n = 42). Ở lo2, lo3, lo5, lo6 tỉ lệ này là 95–98%; lo1 là 63% vì bị lệch vị trí (TK khác).
+  - Nhật ký mở box: <điền dòng `audit_log.csv` của lo4 khi P3 mở ở vòng 2>.
+- **Ví dụ:**
+  - `s04f07:p6`: box 4,06 × 1,58 × 1,29 m, nhưng đám điểm trải dài 4,49 × 1,65 m. Box chỉ chứa 2424/3746 điểm (65%). Xe cách cảm biến 5,0 m.
+  - `s05f09:p5`: box 4,00 × 1,52 × 1,24 m, đám điểm 4,39 × 1,61 m. Box chứa 1160/2388 điểm (49%).
+  - `s02f06:p1`, `s02f06:p12`, `s02f06:p13`: bị `rule_size` gắn E3 trong `flags.csv`.
+- **Tác động:** Cả 135 box Car của lo4 đều bị ảnh hưởng. Theo luật chấm, mỗi box lệch một cạnh > 0,2 m đã phải sửa, mà ở đây chiều dài thiếu khoảng 0,5 m. Nếu Release bản gốc, mọi Car trong lô sẽ dạy model sau vẽ xe nhỏ hơn thật, và box cắt mất phần đầu/đuôi xe (tính khoảng cách phanh sai).
+- **Đề nghị:** Đội model kiểm lại bước hậu xử lý kích thước anchor/box của class Car cho lô này. Lỗi lặp đều cả 3 chiều với cùng một hệ số (≈ 0,86), nên nhiều khả năng do một hệ số tỉ lệ bị áp sai cho cả lô, không phải model học sai. Nên thêm bước kiểm tra tự động: trung vị kích thước mỗi class phải nằm trong Bảng 4.3 trước khi giao lô.
+- **Đã làm:** `lo4_fixed.json` = `fix_lot.py --class Car --scale-l 1.16 --scale-w 1.16 --scale-h 1.16 --keep-base` (1/0,86), sửa 135 box. Sau khi sửa: trung vị 4,11 × 1,72 × 1,48 m, 53% trong Bảng 4.3, tỉ lệ điểm trong box 96%, `batch_report_sau_sua.json` không còn cờ ở lo4. Còn lại: chưa xem Pedestrian lo4 (chỉ có 5 box) và vài box Car ở xa (30–50 m) có ít điểm.

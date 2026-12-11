@@ -11,10 +11,10 @@ Mỗi người một dòng. Giữ nguyên cột MSSV vì `labkit` đối chiếu
 
 | MSSV | Họ và tên | Mã vai | Phần việc |
 | --- | --- | --- | --- |
-| | Long | P1 | Trưởng nhóm: kế hoạch, luật quyết định, diagnosis.json, nhắc giờ, slide; giữ task lo1, lo2 |
-| | Hưng | P2 | Script batch_checks.py, fix_lot.py, máy chung; giữ task lo3, lo4 |
-| | Bình | P3 | Nhật ký audit_log/fix_log, ngân sách, báo cáo lỗi model, phiếu lỗi; giữ task lo5 |
-| | Ngọc | P4 | QC ≥ 60 box, qc.csv, decision.md, TEAM.md; giữ task lo6 |
+| 2A202603297 | Nguyễn Công Bảo Long | P1 | Trưởng nhóm, phụ trách hướng dẫn: kế hoạch, luật quyết định, nguyên nhân gốc, `diagnosis.json`; nhắc giờ, đổi vòng, tag; máy giữ task lo1, lo2 |
+| 2A202603259 | Phạm Võ Quang Hưng | P2 | Phụ trách script: `batch_checks.py`, `fix_lot.py`, `script_note.md`; máy chung (đủ 6 lô); máy giữ task lo3, lo4 |
+| 2A202603260 | Bùi Quốc Bình | P3 | Phụ trách nhật ký: `audit_log.csv`, `fix_log.csv`, ngân sách 40 lượt, `model_defect_report.md`, phiếu lỗi; máy giữ task lo5 |
+| 2A202603236 | Nguyễn Thị Ngọc | P4 | Phụ trách QC: rút mẫu seed `VuaLayoff`, `qc.csv`, `decision.md`; máy giữ task lo6 |
 
 ## Chia vòng
 
