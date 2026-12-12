@@ -13,7 +13,7 @@
 | `lo3` | `L-YAW`: `7/10` (`70%`) cặp Cyclist–Car song song ngược chiều; mẫu nhỏ, chưa xác nhận camera | Chưa sửa | Còn cờ `L-YAW` (`7/10`) | P2 đã chấm `11/11` box | **Hold** | model |
 | `lo4` | `L-SIZE`: `Car` (`n=135`) co nhỏ `3,54 × 1,49 × 1,27 m` (`0%` Bảng 4.3), Car gần chứa `41%` điểm | `--class Car --scale 1.16 --keep-base` (`135` box → `lo4_fixed.json`) | `Car` `4,11 × 1,72 × 1,48 m` (`53%` Bảng 4.3), Car gần `96%` điểm, đáy `0,092 m`, hết cờ | P2 đã chấm `10/10` box (`lo3+lo4`: `16` OK, `5` lỗi: `E1×2`, `E2×2`, `E7×1`) | **Release** | model |
 | `lo5` | `L-NONE` trên class đủ mẫu (`Pedestrian` `n=10` lệch Z lẻ); có `5` ego ghost Car | Xóa `5` ego ghost Car (`182 → 177` box → `lo5_fixed.json`) | Vẫn `L-NONE`, `0` ego ghost | P3 đã chấm `11/11` box (`6` OK, `3` `E2`, `1` `E6`, `1` `E7` đều `chinh`, `0` `nang`) | **Release** | — |
-| `lo6` | `L-Z`: `Car` `+0,518 m` (`74%`), `Cyclist` `+0,555 m` (`68%`); có `7` ego ghost Car | `--dz -0.45` (`192` box) + xóa `7` ego ghost Car (`→ 185` box, `lo6_fixed.json`) | `Car` `+0,068 m` (`15%`), `Cyclist` `+0,105 m` (`39%`), hết cờ `L-Z` | *(chờ P4 chấm `9` box)* | **Release** | cảm biến |
+| `lo6` | `L-Z`: `Car` `+0,518 m` (`74%`), `Cyclist` `+0,555 m` (`68%`); có `7` ego ghost Car | `--dz -0.45` (`192` box) + xóa `7` ego ghost Car (`→ 185` box, `lo6_fixed.json`) | `Car` `+0,068 m` (`15%`), `Cyclist` `+0,105 m` (`39%`), hết cờ `L-Z` | P4 đã chấm `9/9` box (`7` OK, `2` `E2` `chinh`, `0` `nang`) | **Release** | cảm biến |
 
 ## Dẫn chứng trong thư mục bài nộp
 
