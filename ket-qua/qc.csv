@@ -1,23 +1,23 @@
 lot,frame,box_id,class,lot_sha256,reviewer,code,level,note
-lo1,s01f29,p1,Cyclist,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,,,,
-lo1,s01f29,p2,Car,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,,,,
-lo1,s01f59,p9,Cyclist,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,,,,
-lo1,s01f59,p12,Cyclist,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,,,,
-lo1,s01f59,p34,Car,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,,,,
-lo1,s03f21,p6,Car,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,,,,
-lo1,s03f49,p14,Pedestrian,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,,,,
-lo1,s04f15,p2,Car,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,,,,
-lo1,s04f15,p13,Car,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,,,,
-lo1,s05f39,p29,Car,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,,,,
-lo2,s01f05,p12,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p1,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s01f44,p10,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s02f22,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s02f22,p19,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s03f33,p2,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s04f12,p7,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s05f28,p8,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
-lo2,s05f28,p18,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,,,,
+lo1,s01f29,p1,Cyclist,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,P1,OK,,
+lo1,s01f29,p2,Car,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,P1,OK,,
+lo1,s01f59,p9,Cyclist,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,P1,OK,,
+lo1,s01f59,p12,Cyclist,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,P1,E2,chinh,day box bay cao +0.83 m so voi mat dat (base -1.03 vs gz -1.85)
+lo1,s01f59,p34,Car,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,P1,E2,chinh,day box bay cao +0.36 m so voi mat dat (base -1.47 vs gz -1.83)
+lo1,s03f21,p6,Car,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,P1,OK,,
+lo1,s03f49,p14,Pedestrian,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,P1,OK,,
+lo1,s04f15,p2,Car,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,P1,E2,chinh,day box cam xuong mat dat -0.39 m (base -1.56 vs gz -1.17)
+lo1,s04f15,p13,Car,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,P1,OK,,
+lo1,s05f39,p29,Car,bff1969807836dba0ea5c4ad895f0298d4b2e72cf3e2898deac3f0eaad8808d7,P1,OK,,
+lo2,s01f05,p12,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,
+lo2,s01f44,p1,Pedestrian,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E7,chinh,tam box lech khoi cum diem ~0.85 m (chi om 14/154 diem)
+lo2,s01f44,p10,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,
+lo2,s02f22,p4,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,
+lo2,s02f22,p19,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,
+lo2,s03f33,p2,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,E2,chinh,day box cam xuong mat dat -0.58 m (base -0.31 vs gz +0.27)
+lo2,s04f12,p7,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,
+lo2,s05f28,p8,Car,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,
+lo2,s05f28,p18,Cyclist,95957e45fbb0c787a4900bff5ec1a036ae34fc434ee620de5edd202c0b9e6be6,P1,OK,,
 lo3,s01f33,p1,Pedestrian,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,
 lo3,s01f33,p2,Cyclist,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,E7,chinh,CVAT #2 - tam box lech khoi cum diem
 lo3,s01f33,p19,Car,5102216d5d23b1096c1a4f179e0ddb58ac0099450f2f0d5f3b1a5861e8867a18,P2,OK,,

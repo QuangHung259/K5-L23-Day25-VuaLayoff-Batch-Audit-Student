@@ -1,0 +1,41 @@
+# Báo cáo cá nhân · Day 25
+
+- **Họ và tên:** Nguyễn Công Bảo Long
+- **Mã học viên / MSSV:** `2A202603297` (`202603297`)
+- **Nhóm:** VuaLayoff (K5-L23)
+- **Mã vai:** P1 · Trưởng nhóm (phụ trách kế hoạch, duyệt ngưỡng, nguyên nhân gốc, `TK-3.md`, `diagnosis.json`, nhắc giờ/đổi vòng/tag, máy giữ task `lo1`, `lo2`, slide 1 & 5)
+
+## Phần việc đã thực hiện
+
+- **T2–T3 (`ket-qua/audit_plan.md`, duyệt ngưỡng `script_note.md`):** Tham gia chốt giả thuyết kiểm định cả lô, phân bổ ngân sách 40 lượt soi (`lo1:6, lo2:6, lo3:5, lo4:6, lo5:5, lo6:6`, dự phòng `6`), duyệt việc chuyển `batch_rule_base` sang đo so với `ctx.ground_z` (ngưỡng `0,35 m`, `≥ 60%` cùng chiều, `MIN_N = 12`) để loại bỏ cảnh báo nhầm.
+- **T5 (`ket-qua/tickets/TK-3.md`):** Viết phiếu lỗi `TK-3` cho lô `lo6` (`L-Z`: `Car` lệch `+0,518 m` với `74%` vượt ngưỡng `n=128`, `Cyclist` `+0,555 m` với `68%` `n=59`; ví dụ `s01f43: p3, p6, p9, p10, p11`), đề xuất sửa `--dz -0.45` vào `lo6_fixed.json`.
+- **T6 (`ket-qua/diagnosis.json`, `ket-qua/qc.csv`, `TEAM.md`):** Điền bảng chẩn đoán đủ 6 lô trong `ket-qua/diagnosis.json` (khớp 4 file `lo1_fixed.json`, `lo4_fixed.json`, `lo5_fixed.json`, `lo6_fixed.json`; chốt `lo1/lo2/lo4/lo5/lo6` là `Release`, `lo3` là `Hold` kèm `root_cause: "model"`). Chấm QC `19` box (`lo1`: `10` box trên `lo1_fixed.json` — `7` OK, `3` lỗi `E2` `chinh`; `lo2`: `9` box — `7` OK, `1` lỗi `E7` `chinh`, `1` lỗi `E2` `chinh`) và gộp vào `ket-qua/qc.csv`.
+- **T7–T8 (`report/team/group_report.md`, slide 1 & 5):** Tổng hợp báo cáo nhóm, chuẩn bị nội dung slide 1 (lô hỏng & số liệu trước/sau sửa) và slide 5 (bài học rút ra), theo dõi tiến độ khóa `lock-d25` và nộp `submit-d25`.
+
+## Phiếu cá nhân
+
+| Phần | Kết luận của tôi | Dấu hiệu tôi nhìn thấy | Cần xem thêm gì, làm gì tiếp |
+| --- | --- | --- | --- |
+| T1 · Frame đo mốc đối chiếu | Pre-label giúp tiết kiệm phần lớn công gán nhãn (nhóm đo được `73,3%` trên `L1`, `82,5%` trên `s04f16`), nhưng vẫn tồn tại lỗi ngược hướng (`E1`), sai class (`E4`) và box ma (`E6`). | Các box điểm tin cậy cao (`pp_score ≥ 0,88`) bám sát vật thể, còn box tầm xa hoặc điểm thưa dễ xoay ngược `180°` hoặc sai kích thước. | Chốt quy tắc kiểm tra tự động theo lô và giới hạn ngân sách mở box `≤ 40` lượt trong `audit_plan.md`. |
+| Lô của tôi ở vòng 1 (`lo1`, `lo2`) | `lo1` mắc lỗi cả lô `L-XY`; `lo2` sạch (`L-NONE`). | Ở `lo1`, cả 3 class đều dịch cùng chiều trong `batch_report.json`: `Car` `(−0,261; +0,232) m` (`n=120`), `Cyclist` `(−0,160; +0,338) m` (`n=69`), `Pedestrian` `(−0,176; +0,282) m` (`n=9`); `Car` gần chỉ chứa `63%` điểm LiDAR. Ở `lo2`, mọi class đủ mẫu (`n ≥ 12`) đều trong ngưỡng (`Car` shift `(−0,070; +0,031) m`, `gap_ground = 0,079 m`). | Bàn giao `lo1`, `lo2` cho P2 mở box xác nhận ở Vòng 2 và sửa `L-XY` cho `lo1` (`--dx -0.35 --dy 0.4`, đưa độ lệch về `≤ 0,06 m`). |
+| Lô của tôi ở vòng 2 (`lo6`) | `lo6` mắc lỗi cả lô `L-Z` (đáy box lơ lửng hệ thống ~0,45–0,5 m) trên `Car` và `Cyclist`. | `batch_rule_base` báo `Car` `+0,518 m` (`74% > 0,35 m`, `n=128`), `Cyclist` `+0,555 m` (`68%`, `n=59`), không phụ thuộc khoảng cách (`0,59 / 0,43 / 0,50 m` ở `<15 / 15–30 / 30–50 m`). `flags.csv` có `91` cờ `E2` ở `Car` (vd. `s01f43: p3, p6, p9, p10, p11`). | Chạy sửa `--dz -0.45` ra `lo6_fixed.json` (đưa `Car` về `0,068 m`, `Cyclist` về `0,105 m`), viết `TK-3.md` và chuyển P2 xác minh Vòng 3. |
+| Lô của tôi ở vòng 3 (`lo5`) | `lo5` không có lỗi cả lô (`L-NONE`), chỉ có lỗi lẻ (ego ghost Car và Pedestrian đứng vỉa hè), đạt `Release`. | `Car` (`n=123`) `median_gap_ground = 0,143 m`, `69%` trong Bảng 4.3, `shift_xy = (−0,060; −0,036) m`; `Cyclist` (`n=49`) `gap = 0,026 m`. `Pedestrian` (`n=10 < 12`) lệch Z hai chiều (`−0,45` đến `+1,06 m`). P4 đã xóa `5` box Car tự vẽ lên xe ego vào `lo5_fixed.json`. | Không áp dụng phép biến đổi cả lô cho `lo5`; giữ `Release` với `final_file = lo5_fixed.json`. |
+| Một cảnh báo của script mà tôi cho là nhầm | Cảnh báo `L-Z` của code mẫu (so với `REF_BASE`, ngưỡng `0,25 m`, `n ≥ 5`) trên `lo1`, `lo3`, `lo4` và `Pedestrian lo5`. | Ở `lo1` và `lo4`, mặt đường cục bộ cao hơn `REF_BASE` nên đo theo `ctx.ground_z` đáy `Cyclist` chỉ cao `0,21 m`; ở `lo5`, `Pedestrian` chỉ có `10` box và lệch ngược chiều nhau do đứng trên vỉa hè. | Cùng P2 đổi sang so với `ctx.ground_z`, nâng ngưỡng lên `0,35 m`, thêm điều kiện `≥ 60%` cùng chiều và `MIN_N = 12` (ghi trong `script_note.md` và `audit_plan.md`). |
+| Một box tôi định giữ nguyên nhưng xem kỹ lại phải sửa | Các box `Car` vẽ lên chính xe thu dữ liệu (tâm cách cảm biến `< 1,5 m`), tiêu biểu ở `lo6` (`s01f43:p25`, `s05f41:p23`) và `lo5` (`s01f18:p16`). | Kích thước box hợp lệ và có nhiều điểm LiDAR bên trong nên không bị quy tắc kích thước/ít điểm (`E3`/`E6`) bắt; sau khi sửa `dz` ở `lo6` box cũng hết cờ `E2`. Nhưng thực tế đó là thân xe ego, không phải phương tiện xung quanh. | Đã xóa `7` box ở `lo6_fixed.json` và `5` box ở `lo5_fixed.json`; ghi nhận thành lỗi chung của model/quy trình cho cả 6 lô trong `model_defect_report.md`. |
+
+**Một điều tôi đổi hoặc vẫn còn phân vân sau khi tự đối chiếu:**
+
+- Nhóm giữ quyết định **Hold** cho **`lo3` (`L-YAW`: `7/10 = 70%` cặp Cyclist–Car song song ngược chiều)** thay vì lật yaw cả lô ngay, vì số cặp song song nhỏ (`10` cặp), LiDAR không phân biệt được đầu–đuôi xe đạp, và chưa có xác nhận ảnh camera đầy đủ cho các box bị cờ (`s01f33:p6`, `s03f14:p17`, `s03f45:p3`). Ngoài ra, khi sửa `lo1` (`L-XY`), nhóm cũng đổi tham số từ ước lượng lần đầu `(−0,22; +0,27)` sang `(−0,35; +0,4)` sau khi đo lại thấy lần đầu bị hụt do biên nới box chỉ `0,5 m`.
+
+## Exit ticket
+
+1. **Lỗi cả lô của lô khác lỗi một box thế nào? Nêu một mã `L-*` và một số đo đủ để người khác xác minh kết luận của bạn.**
+   - **Lỗi một box** chỉ xuất hiện rải rác, không đồng nhất hướng/độ lớn hoặc xảy ra trên vài đối tượng đơn lẻ (như `Pedestrian` ở `lo5` lệch cao độ từ `−0,45 m` đến `+1,06 m`, hay 2 ca `E1` Car lệch hướng ở `lo4` phát hiện qua QC). **Lỗi cả lô** là sai lệch mang tính hệ thống, lặp lại cùng chiều hoặc cùng tỉ lệ trên phần lớn box của một hay nhiều class đủ mẫu (`n ≥ 12`), thường do sai calib cảm biến hoặc hậu xử lý model nên sửa được bằng một phép biến đổi chung.
+   - Ví dụ xác minh được: **`L-Z` ở `lo6`** — trong `ket-qua/batch_report.json` (quy tắc `batch_rule_base`), trung vị `(đáy box − ground_z)` của `Car` là **`+0,518 m`** với **`74%`** box vượt ngưỡng `0,35 m` (`n = 128`), và `Cyclist` là **`+0,555 m`** với **`68%`** vượt ngưỡng (`n = 59`), đồng đều ở cả 3 khoảng cách `<15 / 15–30 / 30–50 m` (`0,59 / 0,43 / 0,50 m`).
+
+2. **Sau một phép sửa, bằng chứng nào cho bạn giữ hay hoàn tác? Nêu một chỉ số trước và sau sửa, và cách xác minh trên box khác.**
+   - Chỉ giữ phép sửa khi thỏa đồng thời hai điều kiện: (1) chạy lại `python src/batch_checks.py data --fixed ket-qua --out ket-qua/batch_report_sau_sua.json` cho thấy chỉ số bị cờ trở về mức của các lô sạch và không làm bật cờ mới ở quy tắc khác; (2) mở trực tiếp **ít nhất 2 box khác** (chưa mở ở vòng phát hiện lỗi) trên CVAT ở Vòng 3 để xác nhận box khớp điểm LiDAR và ảnh camera. Nếu chỉ số xấu hơn hoặc còn lệch rõ thì hoàn tác/điều chỉnh tham số rồi đo lại.
+   - Ví dụ **`lo4` (`L-SIZE`, `Car`)**: trước sửa trong `batch_report.json`, trung vị `(l, w, h)` của `Car` (`n = 135`) là **`3,540 × 1,486 × 1,274 m`** với **`0%`** nằm trong Bảng 4.3 (`Car` gần `< 20 m` chỉ chứa `41%` điểm); sau khi áp dụng `--class Car --scale-l/w/h 1.16 --keep-base` vào `lo4_fixed.json`, trung vị đạt **`4,106 × 1,724 × 1,478 m`** với **`53%`** trong Bảng 4.3, `Car` gần chứa `96%` điểm, và `median_gap_ground` giữ nguyên sạch (`0,091 → 0,092 m`). Xác minh trên box khác bằng cách mở `≥ 2` box `Car` khác trên task `lo4_fixed` để kiểm tra box ôm sát đám điểm đầu–đuôi và đáy vẫn chạm mặt đường.
+
+3. **Nếu lô sau sửa chỉ còn 7 box đủ điều kiện QC, nhóm chọn quyết định gì và ghi ở đâu?**
+   - Vì ngưỡng QC tối thiểu là `8` box trong bán kính `50 m` mỗi lô (`MIN_QC_PER_LOT = 8`), nếu lô sau sửa chỉ còn `7` box đủ điều kiện thì nhóm phải kiểm toàn bộ `7` box đó, chọn quyết định **`Hold`**, ghi `root_cause` hợp lệ và điền lý do thiếu mẫu vào trường **`qc_shortfall`** của lô đó trong **`ket-qua/diagnosis.json`** (và giữ nguyên `Hold` đến khi nộp `submit-d25`, không được đổi sang `Release` trong `verdict_revised.json`).
