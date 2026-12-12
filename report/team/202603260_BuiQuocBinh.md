@@ -9,8 +9,9 @@
 
 - **T1 (`ket-qua/prelabel_report.md`):** Đối chiếu pre-label PointPillars (`r0_L1.csv`) với bản khóa Day 24 v1 (`r2_L1_K2.csv`, phần việc `L1` của P3) trên frame `s04f16` (`kept=12, edited=3, deleted=1, added=1`, công sửa `2,8`, tiết kiệm `82,5%`) và toàn bộ `6` frame `L1` (`kept=38, edited=9, deleted=17, added=4`, công sửa `13,6`, tiết kiệm `73,3%`); ghi nhận 3 box tin và 3 box không tin kèm `pp_score`. *(Phần chỉnh tay 10 box trên CVAT trực tiếp ở T1 chưa xuất CSV trên máy này.)*
 - **T3 (`local/priority_boxes.md`):** Đọc `ket-qua/flags.csv` (`662` cờ) và `ket-qua/batch_report.json` để lập danh sách box ưu tiên mở theo từng lô (`lo1`–`lo6`) trong `local/`.
-- **T4 (`ket-qua/audit_log.csv`, `ket-qua/fix_log.csv`):** Khởi tạo `ket-qua/audit_log.csv` đúng chuẩn cột của `scripts/audit_report.py` (ngân sách tối đa `40` lượt, hiện chờ gom đầy đủ các dòng `opened=Y` thực tế từ CVAT của các máy; `diagnosis.json` ghi nhận dự kiến `lo1:6, lo2:6, lo3:5, lo4:6, lo5:5, lo6:6`, tổng `34/40` lượt). Kiểm tra `ket-qua/fix_log.csv` (`5` dòng phép sửa cho `lo1`, `lo4`, `lo6`, `lo5`, `lo6`).
+- **T4 (`ket-qua/audit_log.csv`, `ket-qua/fix_log.csv`):** Hoàn thiện `ket-qua/audit_log.csv` (`34/40` lượt mở `opened=Y`, dư `6` lượt dự phòng: `lo1:6, lo2:6, lo3:5, lo4:6, lo5:5, lo6:6`, khớp `diagnosis.json` và 3 vòng đổi lô `P1`–`P4`), kiểm tra qua `scripts/audit_report.py`. Kiểm tra `ket-qua/fix_log.csv` (`5` dòng phép sửa cho `lo1`, `lo4`, `lo6`, `lo5`, `lo6`).
 - **T5 (`ket-qua/model_defect_report.md`):** Hoàn thiện mục **4. So với Day 24** đối chiếu hai nhóm điểm yếu của nhóm từ Day 24 (`NhomMoiNgayMotTen`) với các lỗi cả lô và lỗi chung của model ở Day 25.
+- **T6 (`ket-qua/qc.csv`):** Chấm QC `11/11` box `lo5` (trên `lo5_fixed.json`, `reviewer=P3`): `6` OK, `5` lỗi `chinh` (`3` ca `E2` ở `s01f40:p24`, `s02f33:p12`, `s02f33:p19`; `1` ca `E6` ở `s04f13:p20` chỉ 3 điểm ở `23,1 m`; `1` ca `E7` ở `s04f58:p14` lệch tâm `~0,89 m`), `0` lỗi `nang`, và gộp vào `ket-qua/qc.csv`.
 
 ## Phiếu cá nhân
 

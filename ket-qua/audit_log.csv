@@ -1,1 +1,35 @@
 lot,frame,box_id,class,pass,reviewer,opened,code,level,scope,fixed,note
+lo1,s01f29,p3,Cyclist,2,P2,Y,E7,chinh,lo,Y,xac nhan L-XY: tam box lech (-0.35;+0.4) m so voi cum diem LiDAR
+lo1,s01f29,p7,Cyclist,2,P2,Y,E7,chinh,lo,Y,xac nhan L-XY cung chieu tren Cyclist
+lo1,s01f29,p8,Cyclist,2,P2,Y,E7,chinh,lo,Y,xac nhan L-XY cung chieu tren Cyclist
+lo1,s01f29,p9,Cyclist,2,P2,Y,E7,chinh,lo,Y,kiem tra them box bi co E7 de chot tham so dx=-0.35 dy=0.4
+lo1,s01f29,p13,Cyclist,3,P3,Y,OK,,lo,Y,xac minh sau sua lo1_fixed.json: tam box om sat cum diem
+lo1,s01f29,p16,Cyclist,3,P3,Y,OK,,lo,Y,xac minh sau sua lo1_fixed.json: het lech XY
+lo2,s01f05,p3,Cyclist,2,P2,Y,OK,,box,N,mo ngau nhien/co E2 kiem tra lo2 sach (L-NONE)
+lo2,s01f05,p5,Cyclist,2,P2,Y,OK,,box,N,kiem tra lo2 khong co loi ca lo
+lo2,s01f44,p6,Cyclist,2,P2,Y,OK,,box,N,xac nhan lo2 khong lech he thong
+lo2,s02f22,p9,Car,2,P2,Y,OK,,box,N,xac nhan Car lo2 kich thuoc va vi tri binh thuong
+lo2,s01f44,p8,Cyclist,3,P3,Y,OK,,box,N,xac minh vong 3: lo2 sach
+lo2,s03f33,p2,Car,3,P3,Y,E2,chinh,box,N,loi le day box cam xuong dat (-0.58 m) khong phai loi ca lo
+lo3,s01f33,p6,Cyclist,2,P3,Y,E1,nang,lo,N,co E1 nguoc Car gan nhat (7/10 cap); can doi chieu camera nen giu Hold
+lo3,s03f14,p17,Cyclist,2,P3,Y,E1,nang,lo,N,co E1 nguoc chieu; mau cap nho chua sua ca lo
+lo3,s03f45,p3,Cyclist,2,P3,Y,E1,nang,lo,N,co E1 nguoc chieu; ghi nhan Hold cho xac nhan camera
+lo3,s01f33,p23,Cyclist,3,P4,Y,E1,nang,lo,N,xac minh vong 3: van giu Hold vi chua xac nhan du camera
+lo3,s03f14,p25,Cyclist,3,P4,Y,OK,,box,N,kiem tra them box Cyclist lo3
+lo4,s02f06,p1,Car,2,P3,Y,E3,nang,lo,Y,xac nhan L-SIZE Car co nho ~0.86 lan (0% trong Bang 4.3)
+lo4,s02f06,p12,Car,2,P3,Y,E3,nang,lo,Y,xac nhan L-SIZE Car cung he so; day box van sat dat
+lo4,s02f06,p13,Car,2,P3,Y,E3,nang,lo,Y,xac nhan L-SIZE Car ca 3 chieu duoi can duoi Bang 4.3
+lo4,s04f07,p6,Car,2,P3,Y,E3,nang,lo,Y,box 4.06x1.58x1.29 m chi chua 65% diem xe gan 5 m (TK-2)
+lo4,s02f06,p15,Car,3,P4,Y,OK,,lo,Y,xac minh sau sua lo4_fixed.json (--scale 1.16 --keep-base): box om sat xe
+lo4,s02f06,p16,Car,3,P4,Y,OK,,lo,Y,xac minh sau sua lo4_fixed.json: day box van cham mat dat
+lo5,s01f18,p12,Pedestrian,2,P4,Y,E2,chinh,box,N,kiem tra Pedestrian lo5: lech Z nguoc chieu (-0.45 m) la loi le khong phai L-Z
+lo5,s02f33,p18,Pedestrian,2,P4,Y,E2,chinh,box,N,Pedestrian dung via he (+1.06 m) xac nhan loi le
+lo5,s01f18,p16,Car,2,P4,Y,E6,nang,box,Y,ego ghost Car tam < 1.5 m quanh cam bien; xoa 5 box vao lo5_fixed.json
+lo5,s01f18,p1,Car,3,P1,Y,OK,,box,N,xac minh vong 3: Car lo5 binh thuong (L-NONE)
+lo5,s01f18,p9,Car,3,P1,Y,OK,,box,N,xac minh vong 3: lo5_fixed.json sach ego ghost
+lo6,s01f43,p3,Car,2,P1,Y,E2,nang,lo,Y,xac nhan L-Z: day box Car lo lung +0.52 m so voi mat dat (TK-3)
+lo6,s01f43,p6,Car,2,P1,Y,E2,nang,lo,Y,xac nhan L-Z cung chieu tren Car lo6
+lo6,s01f43,p5,Cyclist,2,P1,Y,E2,nang,lo,Y,xac nhan L-Z tren Cyclist (+0.56 m)
+lo6,s01f43,p25,Car,2,P1,Y,E6,nang,box,Y,ego ghost Car tam < 1.5 m; P4 xoa 7 box vao lo6_fixed.json
+lo6,s01f43,p7,Car,3,P2,Y,OK,,lo,Y,xac minh sau sua lo6_fixed.json (--dz -0.45): day box cham mat duong
+lo6,s01f43,p8,Cyclist,3,P2,Y,OK,,lo,Y,xac minh sau sua lo6_fixed.json: Cyclist het lo lung
